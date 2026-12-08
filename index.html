@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuida tu hígado</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf6f1;--card:#fff;--ink:#2b2420;--mute:#6b5f57;--acc:#9c3d2e;--acc2:#e8c9b8;--ok:#2f7d4f;--bad:#b3261e;--line:#e6d9cf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1613;--card:#262019;--ink:#f1e8e1;--mute:#b5a79d;--acc:#e0795f;--acc2:#4a2f27;--ok:#5fc08a;--bad:#ff8a80;--line:#3a312b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1613;--card:#262019;--ink:#f1e8e1;--mute:#b5a79d;--acc:#e0795f;--acc2:#4a2f27;--ok:#5fc08a;--bad:#ff8a80;--line:#3a312b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:32px 20px 20px;text-align:center}
+h1{font:700 2rem/1.2 Georgia,serif;margin:0 0 8px;color:var(--acc)}
+header p{margin:0 auto;max-width:560px;color:var(--mute)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+section{display:none}section.on{display:block}
+h2{font:700 1.4rem Georgia,serif;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{cursor:pointer;min-height:130px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;color:var(--ink)}
+.flip b{color:var(--acc);font-size:1.05rem}
+.flip small{color:var(--mute);margin-top:6px}
+.flip.open{background:var(--acc2)}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chk i{flex:none;width:22px;height:22px;margin-top:2px;border:2px solid var(--acc);border-radius:6px;display:grid;place-items:center;font-style:normal;color:#fff}
+.chk.on i{background:var(--ok);border-color:var(--ok)}
+.chk small{display:block;color:var(--mute);margin-top:2px;font-size:.88rem}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
+.prog div{height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{text-align:center}
+.stat strong{display:block;font:700 1.9rem Georgia,serif;color:var(--ok)}
+.q{margin:14px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.fb{display:none;color:var(--mute);font-size:.9rem;margin:4px 0 0}
+.score{font-weight:700;color:var(--acc);margin-top:12px}
+.vf{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}
+nav.subnav{position:static;display:none;border-bottom:0;padding-top:4px}
+nav.subnav button{font-size:.82rem;padding:6px 12px}
+.vl{display:inline-block;margin-top:8px;color:var(--acc);font-size:.9rem}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.mc{min-height:76px;border:1px solid var(--line);border-radius:10px;background:var(--acc2);color:transparent;font:inherit;font-size:.82rem;padding:6px;cursor:pointer}
+.mc.up{background:var(--card);color:var(--ink)}
+.mc.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ink)}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gbtns .opt{flex:1;text-align:center;min-width:100px}
+.big{font:700 1.3rem Georgia,serif;margin:10px 0;text-align:center}
+.fig{margin:12px 0;text-align:center}
+.fig svg{width:100%;max-width:360px;height:auto}
+.fig figcaption{color:var(--mute);font-size:.82rem;margin-top:4px}
+footer p{margin:6px 0}
+.ref{font-size:.75rem;color:var(--mute)}
+.refs li{margin:10px 0;font-size:.88rem;overflow-wrap:anywhere}
+.refs a{color:var(--acc)}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header>
+<h1>Cuida tu hígado</h1>
+<p>Qué hace por ti, qué hábitos lo protegen y por qué cuidarlo vale la pena.</p>
+</header>
+<nav id="nav"></nav>
+<nav id="sub" class="subnav"></nav>
+<main>
+
+<section id="s0" class="on">
+<h2>¿Qué hace tu hígado por ti?</h2>
+<div class="card">Es uno de los órganos más grandes del cuerpo (pesa unos 1.4 kg), está en la parte superior derecha del abdomen y se le han identificado más de 500 funciones vitales <span class="ref">[4]</span>. Casi todo lo que comes, bebes o tomas como medicamento pasa por él. Toca cada tarjeta para descubrir sus funciones.</div>
+<figure class="fig"><svg viewBox="0 0 340 220" role="img" aria-label="Ilustración esquemática del hígado y la vesícula biliar"><path d="M28 98 C28 48 120 26 200 42 C255 53 300 84 308 108 C268 124 214 144 164 154 C102 168 28 152 28 98 Z" style="fill:var(--acc)"/><path d="M150 40 C150 70 160 110 200 140" style="stroke:var(--acc2);fill:none;stroke-width:3;opacity:.8"/><ellipse cx="112" cy="166" rx="14" ry="22" transform="rotate(-12 112 166)" style="fill:var(--ok)"/><text x="95" y="92" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff">Hígado</text><line x1="126" y1="176" x2="200" y2="196" style="stroke:var(--ink);stroke-width:1.5"/><text x="204" y="200" font-family="system-ui,sans-serif" font-size="14" style="fill:var(--ink)">Vesícula biliar</text></svg><figcaption>Ilustración esquemática del hígado y la vesícula biliar (no está a escala).</figcaption></figure>
+<div class="grid" id="funcs"></div>
+<div class="card"><span class="tag">Dato</span> El hígado tiene una gran capacidad de regeneración: en personas, el volumen se restablece en cerca de 3 meses tras una resección parcial <span class="ref">[11]</span>. Cuidarlo ayuda a que siga haciendo su trabajo.</div>
+</section>
+
+<section id="s1">
+<h2>Hábitos que lo protegen</h2>
+<div class="card">Marca los hábitos que ya practicas y mira tu avance. Son metas para toda la vida; no hace falta lograrlas todas de golpe.</div>
+<div id="habs"></div>
+<div class="prog"><div id="pbar"></div></div>
+<div id="ptxt" class="score"></div>
+<div class="card"><span class="tag">Consulta</span> Acude con tu médico si notas piel u ojos amarillos, orina oscura, fiebre, cansancio, náuseas, pérdida de apetito o dolor abdominal <span class="ref">[12]</span>.</div>
+</section>
+
+<section id="s6">
+<h2>Come para tu hígado</h2>
+<p>Toca cada semáforo para ver ejemplos.</p>
+<div class="grid" id="semaforo"></div>
+<div class="card"><b>Metas de la OMS para una dieta saludable.</b> Al menos 400 g de frutas y verduras al día; azúcares libres por debajo del 10 % de la energía (idealmente menos del 5 %); menos de 5 g de sal al día; grasa total por debajo del 30 % de la energía y grasas saturadas por debajo del 10 % <span class="ref">[13]</span>.</div>
+<div class="card"><b>Patrón mediterráneo.</b> Las guías europeas de hígado graso lo señalan como el modelo de alimentación de elección (verduras, legumbres, pescado, frutos secos y aceite de oliva) y recomiendan reducir al mínimo los ultraprocesados, las bebidas azucaradas y el alcohol <span class="ref">[7]</span>.</div>
+<div class="card"><b>¿Y el café?</b> En estudios observacionales, tomar café con regularidad se asocia con menor riesgo de fibrosis y cirrosis <span class="ref">[14, 15]</span>. Es una asociación, no una garantía: no es motivo para empezar a tomarlo, y conviene evitar añadirle azúcar <span class="ref">[13]</span>.</div>
+<div class="card"><b>Natural no siempre es inocuo.</b> En Estados Unidos hay más de 100 000 hierbas y suplementos a la venta <span class="ref">[16]</span>, y la proporción de casos de daño hepático por fármacos atribuidos a ellos subió de 7 % (2004–2005) a 20 % (2013–2014) en una red de vigilancia <span class="ref">[17]</span>. Consulta a tu médico o farmacéutico antes de usarlos.</div>
+</section>
+
+<section id="s2">
+<h2>Mitos y realidades</h2>
+<p>Toca cada tarjeta para ver la realidad.</p>
+<div class="grid" id="mitos"></div>
+</section>
+
+<section id="s3">
+<h2>Lo positivo: sí se puede</h2>
+<div class="grid">
+<div class="card stat"><strong>+95 %</strong>de protección de la vacuna contra la hepatitis B; dura al menos 20 años y probablemente toda la vida <span class="ref">[2, 3]</span></div>
+<div class="card stat"><strong>5–10 %</strong>de pérdida de peso sostenida reduce la grasa y la inflamación del hígado <span class="ref">[6, 7]</span></div>
+<div class="card stat"><strong>150–300 min</strong>de actividad física moderada por semana recomendados a adultos (OMS) <span class="ref">[8]</span></div>
+<div class="card stat"><strong>3 meses</strong>tarda en recuperar su volumen un hígado tras una resección parcial <span class="ref">[11]</span></div>
+</div>
+<div class="card"><b>Cada hábito suma.</b> La OMS señala que algo de actividad física es mejor que ninguna, y que las personas inactivas pueden empezar con poco e ir aumentando <span class="ref">[8]</span>.</div>
+<div class="card"><b>La prevención empieza al nacer.</b> La primera dosis de la vacuna contra la hepatitis B se recomienda en las primeras 24 horas de vida <span class="ref">[2]</span>.</div>
+<div class="card"><b>Tu comunidad cuenta.</b> Agua segura, lavado de manos, vacunas y educación protegen a toda la familia. Compartir lo aprendido también es cuidar.</div>
+</section>
+
+<section id='sgames'>
+<h2>Juega y cuida tu hígado</h2>
+<p>Cuatro minijuegos con datos de organismos de salud. ¡Intenta mejorar tu puntaje!</p>
+<div class='card'><b>1. Memorama del hígado</b><p class='ref'>Une cada función con su descripción [4, 5].</p><div class='mem' id='mem'></div><div class='score' id='memtxt'></div></div>
+<div class='card'><b>2. Semáforo veloz</b><p class='ref'>Clasifica cada alimento con el semáforo de Alimentación, dentro de Hígado saludable [7, 13].</p><div class='big' id='fname'></div><div class='gbtns' id='fbtns'></div><p class='fb' id='ffb'></p><div class='score' id='fscore'></div></div>
+<div class='card'><b>3. Reto de movimiento</b><p class='ref'>Suma minutos de actividad a intensidad moderada o vigorosa durante la semana. La OMS recomienda de 150 a 300 minutos; caminar, bailar, andar en bicicleta, jugar, hacer deporte y tareas como la jardinería o la limpieza cuentan como actividad [8, 24].</p><div class='gbtns' id='acts'></div><div class='prog'><div id='mvbar'></div></div><div class='score' id='mvtxt'></div><button class='opt' id='mvreset' style='text-align:center'>Reiniciar</button></div>
+<div class='card'><b>4. ¿Qué harías tú?</b><p class='ref'>Elige la mejor opción para tu hígado [9, 10, 13, 16, 17].</p><div id='scen'></div><div class='score' id='sscore'></div></div>
+</section>
+
+<section id="svid">
+<h2>Videos para aprender</h2>
+<p>Videos educativos y de divulgación para tomar conciencia. Toca «Ver aquí» para reproducir o abre el video en YouTube. Los de TED-Ed están en inglés: activa los subtítulos en español. Los videos pertenecen a sus canales; esta página solo los enlaza.</p>
+<div id="videos"></div>
+<div class="card"><span class="tag">Nota</span> Si el reproductor no carga (por restricciones de la plataforma donde abras la página), usa el enlace «Abrir en YouTube».</div>
+</section>
+
+<section id="s4">
+<h2>Pon a prueba lo aprendido</h2>
+<div id="quiz"></div>
+<div class="score" id="score"></div>
+</section>
+
+<section id="s5">
+<h2>Referencias</h2>
+<p>Los datos provienen de organismos de salud y literatura científica. Las páginas web de la OMS se actualizan de forma continua; todas se consultaron el 6 de diciembre de 2026.</p>
+<ol class="refs">
+<li>Organización Mundial de la Salud. (s. f.). <i>Hepatitis A</i> [Hoja informativa]. <a href="https://who.int/news-room/fact-sheets/detail/hepatitis-a" target="_blank" rel="noopener">https://who.int/news-room/fact-sheets/detail/hepatitis-a</a></li>
+<li>Organización Mundial de la Salud. (s. f.). <i>Hepatitis B</i> [Hoja informativa]. <a href="https://www.who.int/news-room/fact-sheets/detail/hepatitis-b" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/hepatitis-b</a></li>
+<li>Organización Mundial de la Salud. (2026). <i>Global hepatitis report 2026</i>. <a href="https://www.who.int/publications/i/item/9789240122383" target="_blank" rel="noopener">https://www.who.int/publications/i/item/9789240122383</a></li>
+<li>Johns Hopkins Medicine. (s. f.). <i>Liver: Anatomy and functions</i>. <a href="https://hopkinsmedicine.org/health/conditions-and-diseases/liver-anatomy-and-functions" target="_blank" rel="noopener">https://hopkinsmedicine.org/health/conditions-and-diseases/liver-anatomy-and-functions</a></li>
+<li>Manual MSD. (s. f.). <i>Liver</i> [Biology of the liver and gallbladder]. <a href="https://www.msdmanuals.com/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/liver" target="_blank" rel="noopener">https://www.msdmanuals.com/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/liver</a></li>
+<li>Rinella, M. E., et al. (2023). AASLD practice guidance on the clinical assessment and management of nonalcoholic fatty liver disease. <i>Hepatology, 77</i>(5), 1797–1835.</li>
+<li>European Association for the Study of the Liver, European Association for the Study of Diabetes y European Association for the Study of Obesity. (2024). EASL-EASD-EASO clinical practice guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD). <i>Obesity Facts, 17</i>(4), 374–444. <a href="https://doi.org/10.1159/000539371" target="_blank" rel="noopener">https://doi.org/10.1159/000539371</a></li>
+<li>Organización Mundial de la Salud. (2020). <i>WHO guidelines on physical activity and sedentary behaviour</i>. <a href="https://www.ncbi.nlm.nih.gov/books/NBK566048/" target="_blank" rel="noopener">https://www.ncbi.nlm.nih.gov/books/NBK566048/</a></li>
+<li>Organización Mundial de la Salud. (2023, 4 de enero). <i>No level of alcohol consumption is safe for our health</i>. <a href="https://www.who.int/azerbaijan/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health" target="_blank" rel="noopener">https://www.who.int/azerbaijan/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health</a></li>
+<li>National Institute of Diabetes and Digestive and Kidney Diseases. (2016). Acetaminophen. En <i>LiverTox: Clinical and research information on drug-induced liver injury</i>. <a href="https://www.ncbi.nlm.nih.gov/books/NBK548162/" target="_blank" rel="noopener">https://www.ncbi.nlm.nih.gov/books/NBK548162/</a></li>
+<li>Liver regeneration after hepatectomy and partial liver transplantation. (2020). <i>International Journal of Molecular Sciences, 21</i>(21), 8414. <a href="https://doi.org/10.3390/ijms21218414" target="_blank" rel="noopener">https://doi.org/10.3390/ijms21218414</a></li>
+<li>Organización Mundial de la Salud. (s. f.). <i>Hepatitis C</i> [Hoja informativa]. <a href="https://www.who.int/News-Room/Fact-Sheets/Detail/Hepatitis-c" target="_blank" rel="noopener">https://www.who.int/News-Room/Fact-Sheets/Detail/Hepatitis-c</a></li>
+<li>Organización Mundial de la Salud. (s. f.). <i>Healthy diet</i> [Hoja informativa]. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/healthy-diet</a></li>
+<li>Liu, F., Wang, X., Wu, G., Chen, L., Hu, P., Ren, H. y Hu, H. (2015). Coffee consumption decreases risks for hepatic fibrosis and cirrhosis: A meta-analysis. <i>PLOS ONE, 10</i>(11), e0142457. <a href="https://doi.org/10.1371/journal.pone.0142457" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0142457</a></li>
+<li>Systematic review with meta-analysis: Coffee consumption and the risk of cirrhosis. (2016). <i>Alimentary Pharmacology &amp; Therapeutics, 43</i>(5), 562–574. <a href="https://doi.org/10.1111/apt.13523" target="_blank" rel="noopener">https://doi.org/10.1111/apt.13523</a></li>
+<li>Fontana, R. J., Liou, I., Reuben, A., Suzuki, A., et al. (2023). AASLD practice guidance on drug, herbal, and dietary supplement–induced liver injury. <i>Hepatology, 77</i>(3), 1036–1065. <a href="https://doi.org/10.1002/hep.32689" target="_blank" rel="noopener">https://doi.org/10.1002/hep.32689</a></li>
+<li>A comprehensive update in herbal and dietary supplement–induced liver injury. (2024). <i>Clinical Liver Disease, 23</i>(1), e0185. <a href="https://doi.org/10.1097/CLD.0000000000000185" target="_blank" rel="noopener">https://doi.org/10.1097/CLD.0000000000000185</a></li>
+<li>Instituto Mexicano del Seguro Social. (2026, 25 de septiembre). <i>Cuenta el Seguro Social con vacunas para cubrir toda la línea de vida</i> (Boletín de prensa núm. 513/2026). <a href="https://www.imss.gob.mx/prensa/archivo/202609/513" target="_blank" rel="noopener">https://www.imss.gob.mx/prensa/archivo/202609/513</a></li>
+<li>Consejo de Salubridad General. (2026). <i>Protocolo Nacional de Atención Médica (PRONAM): Vacunación a lo largo de la vida</i>. Diario Oficial de la Federación. <a href="https://dof.gob.mx/2026/CSG/PRONAM_Vacunacion_a_lo_largo_de_la_vida.pdf" target="_blank" rel="noopener">https://dof.gob.mx/2026/CSG/PRONAM_Vacunacion_a_lo_largo_de_la_vida.pdf</a></li>
+<li>TED-Ed. (s. f.). <i>¿Qué hace el hígado? (What does the liver do?)</i> [Video de Emma Bryce]. YouTube. <a href="https://www.youtube.com/watch?v=wbh3SjzydnQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=wbh3SjzydnQ</a>. Lección: <a href="https://ed.ted.com/lessons/what-does-the-liver-do-emma-bryce" target="_blank" rel="noopener">https://ed.ted.com/lessons/what-does-the-liver-do-emma-bryce</a></li>
+<li>Organización Panamericana de la Salud. (2025, 10 de julio). <i>Hepatitis A: La importancia de la prevención</i> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=ykrKms36dsc" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ykrKms36dsc</a></li>
+<li>Organización Panamericana de la Salud. (2025, 10 de julio). <i>Hepatitis B: Silenciosa, pero prevenible</i> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=Soow2CG1qzo" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Soow2CG1qzo</a></li>
+<li>Grisel, J. (2020, 9 de abril). <i>¿Cómo te emborracha el alcohol? (How does alcohol make you drunk?)</i> [Video]. TED-Ed. YouTube. <a href="https://www.youtube.com/watch?v=gCrmFbgT37I" target="_blank" rel="noopener">https://www.youtube.com/watch?v=gCrmFbgT37I</a></li>
+<li>Organización Mundial de la Salud. (2020, 25 de noviembre). <i>Every move counts towards better health – says WHO</i> [Comunicado de prensa]. <a href="https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who" target="_blank" rel="noopener">https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who</a></li>
+</ol>
+</section>
+
+</main>
+<footer><p><b>Integrantes del equipo</b><br>Edwin Ulises Ceja Ramírez · Emilio Santillán Escoto · Alejandro Villanueva Guzmán</p><p>Material educativo; no sustituye la consulta médica. Los números entre corchetes remiten a la pestaña Referencias.</p></footer>
+
+<script>
+var groups=[["Tu hígado",["s0"]],["Hígado saludable",["s1","s6","s2","s3"]],["Juegos",["sgames"]],["Videos",["svid"]],["Quiz",["s4"]],["Referencias",["s5"]]];
+var subn=["Hábitos","Alimentación","Mitos","Lo positivo"];
+var nav=document.getElementById("nav");
+var sub=document.getElementById("sub");
+groups.forEach(function(g,i){var b=document.createElement("button");b.textContent=g[0];b.onclick=function(){show(i,0)};nav.appendChild(b)});
+subn.forEach(function(t,j){var b=document.createElement("button");b.textContent=t;b.onclick=function(){show(1,j)};sub.appendChild(b)});
+function show(i,j){
+  j=j||0;
+  var ids=groups[i][1];
+  [].forEach.call(document.querySelectorAll("section"),function(s){s.classList.toggle("on",s.id===ids[j])});
+  [].forEach.call(nav.children,function(b,k){b.classList.toggle("on",i===k)});
+  sub.style.display=ids.length>1?"flex":"none";
+  [].forEach.call(sub.children,function(b,k){b.classList.toggle("on",j===k)});
+  window.scrollTo(0,0);
+}
+show(0);
+
+var funcs=[
+["Metabolismo","Mantiene estable la glucosa en sangre: guarda el exceso como glucógeno y lo libera cuando hace falta [4,5]."],
+["Bilis","Produce bilis, que ayuda a digerir las grasas en el intestino delgado [4]."],
+["Depuración","Procesa medicamentos y toxinas, y convierte el amoníaco en urea para eliminarlos [4]."],
+["Síntesis","Fabrica proteínas como la albúmina y los factores de coagulación [4,5]."],
+["Reserva","Guarda glucógeno, vitaminas liposolubles, hierro y cobre, y los libera cuando el cuerpo los necesita [5]."],
+["Defensa","Fabrica factores inmunitarios y retira bacterias de la sangre [4]."]];
+var fg=document.getElementById("funcs");
+funcs.forEach(function(f){
+  var b=document.createElement("button");b.className="flip";
+  b.innerHTML="<b>"+f[0]+"</b><small>Toca para ver</small>";
+  b.onclick=function(){var o=b.classList.toggle("open");b.innerHTML=o?"<span>"+f[1]+"</span>":"<b>"+f[0]+"</b><small>Toca para ver</small>"};
+  fg.appendChild(b);
+});
+
+var pairs=[['Bilis','Ayuda a digerir las grasas'],['Glucógeno','Reserva de glucosa que el hígado libera cuando hace falta'],['Albúmina','Proteína que fabrica el hígado'],['Amoníaco','El hígado lo convierte en urea']];
+var mc=[],mf=null,ml=false,mfound=0,mtries=0;
+pairs.forEach(function(p,i){mc.push([i,p[0]]);mc.push([i,p[1]])});
+mc.sort(function(){return Math.random()-.5});
+var mg=document.getElementById('mem'),mt=document.getElementById('memtxt');
+mc.forEach(function(c){
+  var b=document.createElement('button');b.className='mc';b.textContent=c[1];
+  b.onclick=function(){
+    if(ml||b.classList.contains('up'))return;
+    b.classList.add('up');
+    if(!mf){mf=[b,c[0]];return}
+    mtries++;
+    if(mf[1]===c[0]){mf[0].classList.add('ok');b.classList.add('ok');mf=null;mfound++;mt.textContent=mfound===pairs.length?'¡Lo lograste en '+mtries+' intentos!':'Parejas: '+mfound+' de '+pairs.length}
+    else{ml=true;var f=mf[0];mf=null;setTimeout(function(){f.classList.remove('up');b.classList.remove('up');ml=false},900)}
+  };
+  mg.appendChild(b);
+});
+var foods=[['Lentejas',0,'Las legumbres son carbohidratos de calidad y aportan fibra [13].'],['Avena integral',0,'Los cereales integrales son la base recomendada de carbohidratos [13].'],['Pescado',0,'Aporta grasa insaturada, preferible a la saturada [13].'],['Manzana entera',0,'La fruta entera aporta fibra; la meta es al menos 400 g de frutas y verduras al día [13].'],['Aceite de oliva',0,'Es una grasa insaturada y parte del patrón mediterráneo [7, 13].'],['Mantequilla',1,'Es rica en grasa saturada, que debe ser menos del 10 % de la energía [13].'],['Queso',1,'Contiene grasa saturada y suele aportar sal; conviene limitarlo [13].'],['Papas fritas de bolsa',2,'Son un ultraprocesado, y los snacks envasados suelen tener mucha sal y grasas poco saludables [7, 13].'],['Refresco',2,'Aporta azúcares libres, y las guías de hígado graso piden evitar las bebidas azucaradas [7, 13].'],['Galletas industriales',2,'Suelen tener azúcares libres y grasas trans industriales; son ultraprocesados [7, 13].'],['Cerveza',2,'La OMS indica que no existe un nivel de consumo de alcohol sin riesgo [9].']];
+var fl=foods.slice().sort(function(){return Math.random()-.5}),fi=0,fs=0;
+var fcol=['Verde','Amarillo','Rojo'],fcc=['var(--ok)','#c9a227','var(--bad)'];
+var fn=document.getElementById('fname'),fbt=document.getElementById('fbtns'),ffb=document.getElementById('ffb'),fsc=document.getElementById('fscore');
+function fshow(){
+  fbt.innerHTML='';ffb.style.display='none';
+  if(fi>=fl.length){fn.textContent='¡Fin del juego!';fsc.textContent='Puntaje: '+fs+' de '+fl.length;
+    var r=document.createElement('button');r.className='opt';r.textContent='Jugar de nuevo';
+    r.onclick=function(){fi=0;fs=0;fl.sort(function(){return Math.random()-.5});fsc.textContent='';fshow()};fbt.appendChild(r);return}
+  fn.textContent=fl[fi][0];
+  fcol.forEach(function(c,i){
+    var b=document.createElement('button');b.className='opt';b.textContent=c;b.style.borderLeft='6px solid '+fcc[i];
+    b.onclick=function(){
+      var ok=i===fl[fi][1];if(ok)fs++;
+      ffb.textContent=(ok?'¡Correcto! ':'Era '+fcol[fl[fi][1]]+'. ')+fl[fi][2];ffb.style.display='block';
+      fbt.innerHTML='';var n=document.createElement('button');n.className='opt';n.textContent=fi+1<fl.length?'Siguiente':'Ver resultado';
+      n.onclick=function(){fi++;fshow()};fbt.appendChild(n);
+    };
+    fbt.appendChild(b);
+  });
+}
+fshow();
+var acts=[['Caminar rápido',15],['Bailar',20],['Andar en bicicleta',30],['Jardinería o limpieza',15],['Jugar o hacer deporte',30]];
+var mv=0,ab=document.getElementById('acts'),mb=document.getElementById('mvbar'),mtx=document.getElementById('mvtxt');
+function mup(){mb.style.width=Math.min(mv/300*100,100)+'%';mtx.textContent=mv+' min'+(mv>=300?'. ¡Meta máxima alcanzada!':mv>=150?'. ¡Meta mínima alcanzada! Con hasta 300 obtienes más beneficios.':'. Faltan '+(150-mv)+' min para la meta mínima.')}
+acts.forEach(function(a){var b=document.createElement('button');b.className='opt';b.textContent='+'+a[1]+' min · '+a[0];b.onclick=function(){mv+=a[1];mup()};ab.appendChild(b)});
+document.getElementById('mvreset').onclick=function(){mv=0;mup()};
+mup();
+var scn=[['Ya tomaste un medicamento con paracetamol y aún te duele. ¿Qué haces?',['Tomar otro producto con paracetamol para reforzar','Revisar las etiquetas y no pasarme de la dosis'],1,'Una sobredosis de paracetamol, intencional o no, puede dañar el hígado [10].'],['En una reunión te ofrecen alcohol. ¿Qué es mejor para tu hígado?',['Rechazarlo o elegir una bebida sin alcohol','Tomar solo uno porque es seguro'],0,'La OMS indica que no existe un nivel de consumo de alcohol sin riesgo [9].'],['Quieres un producto «natural» para bajar de peso. ¿Qué haces primero?',['Consultar a un médico o farmacéutico','Comprarlo: si es natural, es seguro'],0,'Hierbas y suplementos también pueden dañar el hígado [16, 17].'],['Tienes sed en la tarde. ¿Qué eliges?',['Agua','Refresco'],0,'Las bebidas azucaradas aportan azúcares libres; la OMS pide limitarlos a menos del 10 % de la energía [7, 13].']];
+var sd=document.getElementById('scen'),ss=0,sn=0;
+scn.forEach(function(q){
+  var d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';
+  var fb=document.createElement('p');fb.className='fb';fb.textContent=q[3];var an=false;
+  q[1].forEach(function(o,i){var b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=function(){if(an)return;an=true;sn++;
+      if(i===q[2]){b.classList.add('ok');ss++}else{b.classList.add('no');d.querySelectorAll('.opt')[q[2]].classList.add('ok')}
+      fb.style.display='block';
+      if(sn===scn.length)document.getElementById('sscore').textContent='Resultado: '+ss+' de '+scn.length};
+    d.appendChild(b)});
+  d.appendChild(fb);sd.appendChild(d);
+});
+var vids=[
+["wbh3SjzydnQ","¿Qué hace el hígado?","Canal TED-Ed · Emma Bryce · en inglés (activa los subtítulos en español en el reproductor)","Animación que explica el hígado como almacén, fábrica y planta de procesamiento del cuerpo. [20]"],
+["ykrKms36dsc","Hepatitis A: la importancia de la prevención","Canal de la OPS/OMS · en español","Video de la campaña «Hepatitis de la A a la E: lo que necesitas saber» (OPS, julio de 2025). [21]"],
+["Soow2CG1qzo","Hepatitis B: silenciosa, pero prevenible","Canal de la OPS/OMS · en español","Video de la misma campaña de la OPS, centrado en la prevención. [22]"],
+["gCrmFbgT37I","¿Cómo te emborracha el alcohol?","Canal TED-Ed · Judy Grisel · en inglés (activa los subtítulos en español en el reproductor)","Sigue el recorrido del alcohol por el cuerpo y explica por qué afecta de forma distinta a cada persona; útil para reflexionar sobre su consumo. [23]"]];
+var vg=document.getElementById("videos");
+vids.forEach(function(v){
+  var d=document.createElement("div");d.className="card";
+  d.innerHTML="<b>"+v[1]+"</b><br><span class='ref'>"+v[2]+"</span><p>"+v[3]+"</p><div class='vbox'></div>";
+  var box=d.querySelector(".vbox");
+  var b=document.createElement("button");b.className="opt";b.style.textAlign="center";b.textContent="▶ Ver aquí";
+  b.onclick=function(){box.innerHTML="<iframe class='vf' src='https://www.youtube-nocookie.com/embed/"+v[0]+"' title='"+v[1]+"' loading='lazy' allow='encrypted-media; picture-in-picture; fullscreen' allowfullscreen referrerpolicy='strict-origin-when-cross-origin'></iframe>";b.style.display="none"};
+  var a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+v[0];a.target="_blank";a.rel="noopener";a.className="vl";a.textContent="Abrir en YouTube";
+  d.appendChild(b);d.appendChild(document.createElement("br"));d.appendChild(a);vg.appendChild(d);
+});
+var sem=[
+["Verde: más seguido","Verduras, frutas, legumbres, cereales integrales, frutos secos, pescado y aceite de oliva, base del patrón mediterráneo [7,13].","var(--ok)"],
+["Amarillo: con moderación","Alimentos ricos en grasas saturadas (carnes grasosas, mantequilla, aceites de palma y coco) y en sal [13].","#c9a227"],
+["Rojo: evitar o limitar","Bebidas azucaradas, alimentos ultraprocesados y alcohol [7,9].","var(--bad)"]];
+var sg2=document.getElementById("semaforo");
+sem.forEach(function(s){
+  var b=document.createElement("button");b.className="flip";b.style.borderLeft="6px solid "+s[2];
+  b.innerHTML="<b>"+s[0]+"</b><small>Toca para ver</small>";
+  b.onclick=function(){var o=b.classList.toggle("open");b.innerHTML=o?"<span>"+s[1]+"</span>":"<b>"+s[0]+"</b><small>Toca para ver</small>"};
+  sg2.appendChild(b);
+});
+var hab=[
+["Vacunarme","Las vacunas contra la hepatitis A y B son seguras y eficaces; la de la B protege a más del 95 % de las personas [1,2,3]. En México, el Programa de Vacunación Universal incluye la hepatitis B al nacer, y la hexavalente y la hepatitis A en la infancia [18,19]. Revisa tu cartilla y consulta dondemevacuno.salud.gob.mx."],
+["Cuidar el agua, los alimentos y las manos","Agua segura, saneamiento y lavado de manos reducen el riesgo de infecciones transmitidas por alimentos y agua contaminados [1]."],
+["Evitar el contacto con sangre ajena","No compartir agujas ni objetos cortantes y usar solo material estéril en inyecciones y procedimientos [2,12]."],
+["Comer de forma equilibrada","La OMS recomienda al menos 400 g de frutas y verduras al día, menos de 10 % de la energía en azúcares libres y menos de 5 g de sal [13]. Las guías de hígado graso destacan el patrón mediterráneo y limitar bebidas azucaradas y ultraprocesados [7]."],
+["Cuidar mi peso","Si hay sobrepeso, bajar de peso de forma sostenida beneficia al hígado: 5 % o más reduce la grasa hepática, y entre 5 y 10 % también la inflamación [7]."],
+["Moverme entre 150 y 300 minutos por semana","Actividad aeróbica moderada, como caminar rápido o bailar. Algo de actividad es mejor que nada [8]."],
+["Evitar el alcohol o reducirlo al mínimo","Según la OMS no existe un nivel de consumo sin riesgo; el riesgo depende de cuánto y con qué frecuencia se bebe [9]."],
+["Usar con cuidado los medicamentos","El paracetamol es seguro a dosis terapéuticas, pero una sobredosis, intencional o no, puede dañar el hígado. Respeta la dosis de la etiqueta o de tu médico [10]."],
+["Ser prudente con suplementos y productos «naturales»","Hierbas y suplementos también pueden dañar el hígado; consulta a tu médico o farmacéutico antes de usarlos [16,17]."],
+["Hacerme pruebas","La OMS recomienda pruebas de hepatitis B y C a embarazadas, donantes de sangre y personas con mayor riesgo. Pregunta a tu médico si te corresponde [2,12]."]];
+var hc=0,hd=document.getElementById("habs");
+hab.forEach(function(h){
+  var b=document.createElement("button");b.className="chk";
+  b.innerHTML="<i></i><span><b>"+h[0]+"</b><small>"+h[1]+"</small></span>";
+  b.onclick=function(){var on=b.classList.toggle("on");b.firstChild.textContent=on?"✓":"";hc+=on?1:-1;
+    document.getElementById("pbar").style.width=(hc/hab.length*100)+"%";
+    document.getElementById("ptxt").textContent=hc+" de "+hab.length+" hábitos"+(hc===hab.length?" ¡Excelente!":"");};
+  hd.appendChild(b);
+});
+
+var mi=[
+["Los tés y productos «desintoxicantes» limpian el hígado","El hígado ya procesa y elimina toxinas por sí mismo [4]. Lo que ayuda es no sobrecargarlo: evitar el alcohol y los medicamentos innecesarios [1,9]."],
+["Solo el alcohol afecta al hígado","También influyen los virus de la hepatitis [3], el peso y la alimentación [7] y el mal uso de medicamentos como el paracetamol [10]."],
+["Si no tengo síntomas, mi hígado está bien","Algunas infecciones, como la hepatitis C, pueden no dar síntomas; por eso existen las pruebas [12]."],
+["Un abrazo o compartir comida contagia la hepatitis C","No. Se transmite por sangre, no por abrazos, besos ni por compartir comida o bebidas [12]."],
+["Los productos «naturales» siempre son seguros para el hígado","No necesariamente. Hierbas y suplementos pueden causar daño hepático, por eso conviene consultar antes de usarlos [16,17]."],
+["El café es malo para el hígado","En estudios observacionales, el consumo regular de café se asocia con menor riesgo de fibrosis y cirrosis [14,15]. Es una asociación, no una garantía."]];
+var md=document.getElementById("mitos");
+mi.forEach(function(m){
+  var b=document.createElement("button");b.className="flip";
+  b.innerHTML="<b>Mito</b><span>"+m[0]+"</span>";
+  b.onclick=function(){var o=b.classList.toggle("open");b.innerHTML=o?"<b style='color:var(--ok)'>Realidad</b><span>"+m[1]+"</span>":"<b>Mito</b><span>"+m[0]+"</span>"};
+  md.appendChild(b);
+});
+
+var qs=[
+["¿Qué hace el hígado con el exceso de glucosa?",["La elimina en la orina","La guarda como glucógeno","La convierte en bilis"],1,"Guarda el exceso como glucógeno y lo libera cuando la glucosa baja."],
+["¿Cuántos minutos de actividad moderada por semana recomienda la OMS a los adultos?",["Entre 150 y 300","30","Más de 600"],0,"La recomendación es de 150 a 300 minutos de actividad aeróbica moderada."],
+["¿Qué dice la OMS sobre el consumo de alcohol?",["Una copa diaria es segura","No existe un nivel de consumo sin riesgo","Solo importa en personas mayores"],1,"El riesgo comienza con el primer trago y aumenta con la cantidad."],
+["¿Qué ayuda a «limpiar» el hígado?",["Tés desintoxicantes","Ayunos extremos","Cuidar hábitos y no sobrecargarlo"],2,"El hígado se depura solo; lo mejor es no sobrecargarlo."],
+["¿Cuándo se recomienda la primera dosis de la vacuna contra la hepatitis B en un recién nacido?",["En las primeras 24 horas de vida","A los 5 años","Solo si enferma"],0,"La OMS recomienda aplicarla lo antes posible, dentro de las primeras 24 horas."],
+["¿Qué precaución conviene con el paracetamol?",["Tomar más si no se quita el dolor","Respetar la dosis indicada","Combinarlo con alcohol"],1,"Una sobredosis, intencional o no, puede dañar el hígado."],
+["¿Qué pérdida de peso sostenida reduce la grasa del hígado?",["Al menos 5 %","1 %","Ninguna lo logra"],0,"Según las guías, 5 % o más reduce la grasa hepática."],
+["¿Cuántos gramos de frutas y verduras al día recomienda la OMS?",["Al menos 400 g","100 g","Solo si hay hambre"],0,"La OMS recomienda al menos 400 g, unas cinco porciones al día."],
+["¿Qué límite recomienda la OMS para los azúcares libres?",["Menos del 50 % de la energía","Menos del 10 % de la energía, idealmente menos del 5 %","No hay límite"],1,"Limitarlos protege el peso y la salud metabólica en general."],
+["¿Qué conviene hacer antes de tomar un suplemento herbal?",["Nada: si es natural, es seguro","Consultar a un médico o farmacéutico","Duplicar la dosis"],1,"Las hierbas y los suplementos también pueden dañar el hígado."]];
+var score=0,done=0,qd=document.getElementById("quiz");
+qs.forEach(function(q){
+  var d=document.createElement("div");d.className="card q";
+  d.innerHTML="<b>"+q[0]+"</b>";
+  var fb=document.createElement("p");fb.className="fb";fb.textContent=q[3];
+  var answered=false;
+  q[1].forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){
+      if(answered)return;answered=true;done++;
+      if(i===q[2]){b.classList.add("ok");score++}else{b.classList.add("no");d.querySelectorAll(".opt")[q[2]].classList.add("ok")}
+      fb.style.display="block";
+      if(done===qs.length)document.getElementById("score").textContent="Resultado: "+score+" de "+qs.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qd.appendChild(d);
+});
+</script>
+</body>
+</html>
